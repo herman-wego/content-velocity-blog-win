@@ -92,7 +92,7 @@
     line-height:1.02;
     letter-spacing:-0.018em;
   }
-  h2 em{font-style:italic;font-weight:400;color:var(--vermilion)}
+  h2 em{font-style:italic;font-weight:400;color:var(--ink)}
   h3{
     font-size:clamp(1.3rem, 2vw, 1.6rem);
     font-weight:500;
@@ -109,7 +109,7 @@
     line-height:1.5;
     font-weight:400;
   }
-  p.lede em{color:var(--vermilion);font-style:italic}
+  p.lede em{color:var(--ink);font-style:italic}
   strong{font-weight:600}
   .v-red{color:var(--vermilion)}
   .italic{font-style:italic}
@@ -176,7 +176,7 @@
     text-transform:uppercase;
   }
   .toc .tocent{grid-column:span 3;display:flex;gap:10px;align-items:baseline}
-  .toc .tocent .n{color:var(--vermilion);font-weight:500;min-width:20px}
+  .toc .tocent .n{color:var(--muted);font-weight:500;min-width:20px}
   .toc .tocent .t{color:var(--ink)}
   @media(max-width:860px){.toc .tocent{grid-column:span 6;margin-bottom:4px}}
 
@@ -185,6 +185,20 @@
   .hero .section-no{
     grid-column:1 / span 2;
     padding-top:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.7rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .hero .section-no .n{
+    font-family:"Fraunces",serif;
+    font-size:4rem;
+    display:block;
+    line-height:.9;
+    font-weight:300;
+    color:var(--ink);
+    letter-spacing:-0.02em;
+    margin-bottom:12px;
   }
   .hero .headline{
     grid-column:3 / span 10;
@@ -320,7 +334,7 @@
     line-height:1.4;
     letter-spacing:-0.005em;
   }
-  .feature .pull .lede em{color:var(--vermilion);font-style:italic}
+  .feature .pull .lede em{color:var(--ink);font-style:italic}
   .feature .side{
     grid-column:8 / span 5;
     padding-left:0;
@@ -365,7 +379,7 @@
   .figures .cell .fn{
     font-family:"IBM Plex Mono",monospace;
     font-size:.7rem;
-    color:var(--vermilion);
+    color:var(--muted);
     letter-spacing:.1em;
     margin-bottom:8px;
   }
@@ -464,7 +478,7 @@
     font-family:"IBM Plex Mono",monospace;
     font-size:.78rem;
     font-weight:500;
-    color:var(--vermilion);
+    color:var(--muted);
     letter-spacing:.02em;
   }
   .slug{
@@ -521,7 +535,7 @@
     border:1px solid var(--ink);
     color:var(--ink);
   }
-  .tag.war{border-color:var(--vermilion);color:var(--vermilion)}
+  .tag.war{border-color:var(--ink);color:var(--ink)}
   .tag.evg{border-color:var(--muted);color:var(--muted)}
   .tag.str{border-color:var(--ink);background:var(--ink);color:var(--paper)}
   .list-note{
@@ -537,15 +551,10 @@
 
   /* ---------- CLOSING STATEMENT ---------- */
   .close{
-    padding:96px 0 40px;
-    border-top:2px solid var(--rule);
-    margin-top:64px;
+    padding:24px 0 40px;
   }
-  .close .section-no{grid-column:1 / span 2;padding-top:6px}
-  .close .label-bar{grid-column:3 / span 3;padding-top:6px}
-  .close h3{grid-column:6 / span 7;font-size:clamp(1.6rem,2.4vw,2rem);margin-bottom:18px}
   .close .q{
-    grid-column:6 / span 7;
+    grid-column:3 / span 9;
     font-family:"Fraunces",serif;
     font-size:clamp(1.3rem,2vw,1.7rem);
     line-height:1.45;
@@ -553,10 +562,11 @@
     letter-spacing:-0.005em;
     margin:0 0 28px;
   }
-  .close .q em{color:var(--vermilion);font-style:italic}
-  .close .q strong{font-weight:500;color:var(--vermilion)}
+  .close .q em{color:var(--ink);font-style:italic}
+  .close .q strong{font-weight:600;color:var(--ink)}
+  .close .q .hero-num{color:var(--ink);font-weight:500}
   .close .colophon{
-    grid-column:6 / span 7;
+    grid-column:3 / span 9;
     color:var(--muted);
     font-size:.72rem;
     line-height:1.6;
@@ -566,7 +576,7 @@
     border-top:1px solid var(--rule-soft);
   }
   @media(max-width:860px){
-    .close .section-no,.close .label-bar,.close h3,.close .q,.close .colophon{grid-column:span 12}
+    .close .q,.close .colophon{grid-column:span 12}
   }
 
   /* ---------- DIVIDER ---------- */
@@ -592,7 +602,7 @@
     display:block;
     line-height:.9;
     font-weight:300;
-    color:var(--vermilion);
+    color:var(--ink);
     letter-spacing:-0.02em;
     margin-bottom:12px;
   }
@@ -653,16 +663,20 @@
     <div class="tocent"><span class="n">02</span><span class="t">Live Blog Spotlight</span></div>
     <div class="tocent"><span class="n">03</span><span class="t">Rahhal / Arabic</span></div>
     <div class="tocent"><span class="n">04</span><span class="t">blog.wego.com / English</span></div>
+    <div class="tocent"><span class="n">05</span><span class="t">In closing</span></div>
   </nav>
 
   <!-- HERO -->
   <section class="hero grid">
-    <div class="section-no mono">§ 01 / Thesis</div>
+    <div class="section-no">
+      <span class="n">01</span>
+      Part One
+    </div>
     <div class="headline">
       <h1>Content velocity<br>works. Here's<br>the <em>proof.</em></h1>
     </div>
     <div class="dek">
-      <p class="lede">From the first day of the US–Iran war to today — fifty-one days — both blogs scaled to levels they'd never hit before. Two product decisions drove it: <strong>ship five to six times more content, faster than anyone else</strong>, and <em>run the Middle East travel-disruptions live blog in both English and Arabic</em>. The figures that follow are the result.</p>
+      <p class="lede">From the first day of the US–Iran war to today — fifty-one days — both blogs scaled to levels they'd never hit before. Two product decisions drove it: <strong>ship five to six times more content, faster than anyone else</strong>, and <strong>run the Middle East travel-disruptions live blog in both English and Arabic</strong>. The figures that follow are the result.</p>
     </div>
   </section>
 
@@ -670,7 +684,7 @@
   <section class="mega grid">
     <div class="stack full">
       <div class="label">Fig. 01 — Combined sessions, both properties</div>
-      <div class="v">1,079,137</div>
+      <div class="v" style="color:var(--vermilion)">1,079,137</div>
       <div class="caption"><strong>Total sessions</strong> · 28 Feb → 19 Apr 2026 · GA4 · 51 days · Rahhal + blog.wego.com</div>
     </div>
   </section>
@@ -679,7 +693,7 @@
   <section class="strip grid">
     <div class="cell c-3">
       <div class="label">Rahhal sessions</div>
-      <div class="v vm">207,559</div>
+      <div class="v">207,559</div>
     </div>
     <div class="cell c-3">
       <div class="label">blog.wego.com sessions</div>
@@ -695,26 +709,34 @@
     </div>
   </section>
 
-  <!-- SECTION HEAD: LIVE BLOG -->
-  <section class="section-head grid">
-    <div class="section-no mono">§ 02</div>
-    <div class="label-bar">The other half of the story</div>
-    <h2>One format. Two languages.<br><em>388,346 sessions.</em></h2>
-    <div class="dek">
-      <p class="lede">The Middle East air-travel-disruptions live blog — shipped in English and Arabic — pulled <strong class="v-red">36 percent of all sessions</strong> in the window. It is the single largest product decision of the last fifty-one days, and readers are returning directly to it every time the situation changes.</p>
+  <!-- ============ BIG DIVIDER: LIVE BLOG ============ -->
+  <section class="big-divider">
+    <div class="section-no">
+      <span class="n">02</span>
+      Part Two
+    </div>
+    <div class="title">
+      <div class="eyebrow">The Middle East air-travel-disruptions live blog</div>
+      <h2>One live blog,<br><em>388,346 sessions.</em></h2>
     </div>
   </section>
+
+  <div class="grid">
+    <div class="intro-dek">
+      <p class="lede">Shipped in English and Arabic, the Middle East air-travel-disruptions live blog pulled <strong>36 percent of all sessions</strong> in the window. It is the single largest product decision of the last fifty-one days, and readers are returning directly to it every time the situation changes.</p>
+    </div>
+  </div>
 
   <!-- FEATURE SPREAD -->
   <section class="feature grid">
     <div class="pull">
       <div class="label" style="margin-bottom:18px">Editorial note</div>
-      <p class="lede">The live blog became the <em>single destination</em> readers return to for every update — bookmarked, shared, revisited. That is what a live-updating format unlocks: a compounding direct audience that grows with every edit we publish.</p>
+      <p class="lede">The live blog became the single destination readers return to for every update — bookmarked, shared, revisited. That is what a live-updating format unlocks: a compounding direct audience that grows with every edit we publish.</p>
     </div>
     <div class="side">
       <div class="item">
         <div class="label">Rahhal · Arabic — live blog</div>
-        <div class="v vm">64,091</div>
+        <div class="v">64,091</div>
         <div class="sub"><strong>30.9%</strong> of Rahhal window traffic &nbsp;·&nbsp; <strong>30×</strong> the #2 page</div>
       </div>
       <div class="item">
@@ -766,7 +788,7 @@
     <div class="cell">
       <div class="fn">Fig. 02.d</div>
       <div class="label">Live blog</div>
-      <div class="v" style="color:var(--vermilion)">64,091</div>
+      <div class="v">64,091</div>
       <div class="note">GA4 · last 30 days</div>
     </div>
   </section>
@@ -787,7 +809,7 @@
       <div class="sub">Last 30 days</div>
     </div>
     <div class="list">
-      <div class="row has-sub"><span class="rank">01</span><span><span class="slug-en">Middle East air travel disruptions <span class="tag str">live blog</span></span><span class="slug-ar-sub">اضطرابات السفر الجوي في الشرق الأوسط</span></span><span class="val vm">64,091</span></div>
+      <div class="row has-sub"><span class="rank">01</span><span><span class="slug-en">Middle East air travel disruptions <span class="tag str">live blog</span></span><span class="slug-ar-sub">اضطرابات السفر الجوي في الشرق الأوسط</span></span><span class="val">64,091</span></div>
       <div class="row has-sub"><span class="rank">02</span><span><span class="slug-en">Jazeera Airways flight status <span class="tag war">war</span></span><span class="slug-ar-sub">حالة رحلات طيران الجزيرة</span></span><span class="val">2,309</span></div>
       <div class="row has-sub"><span class="rank">03</span><span><span class="slug-en">Mecca entry permit explained <span class="tag evg">evergreen</span></span><span class="slug-ar-sub">شرح تصريح دخول مكة</span></span><span class="val">1,816</span></div>
       <div class="row has-sub"><span class="rank">04</span><span><span class="slug-en">Countdown to Eid al-Adha 2026 <span class="tag evg">evergreen</span></span><span class="slug-ar-sub">كم باقي على عيد الأضحى 2026</span></span><span class="val">1,515</span></div>
@@ -886,7 +908,7 @@
     <div class="cell">
       <div class="fn">Fig. 05.d</div>
       <div class="label">Live blog</div>
-      <div class="v" style="color:var(--vermilion)">324,255</div>
+      <div class="v">324,255</div>
       <div class="note">GA4 · last 30 days</div>
     </div>
   </section>
@@ -907,7 +929,7 @@
       <div class="sub">Last 30 days</div>
     </div>
     <div class="list">
-      <div class="row"><span class="rank">01</span><span class="slug">/middle-east-air-travel-disruptions-live-blog/ <span class="tag str">live blog</span></span><span class="val vm">324,255</span></div>
+      <div class="row"><span class="rank">01</span><span class="slug">/middle-east-air-travel-disruptions-live-blog/ <span class="tag str">live blog</span></span><span class="val">324,255</span></div>
       <div class="row"><span class="rank">02</span><span class="slug">/kuwait-airways-flight-status/ <span class="tag war">war</span></span><span class="val">47,107</span></div>
       <div class="row"><span class="rank">03</span><span class="slug">/jazeera-airways-flight-status/ <span class="tag war">war</span></span><span class="val">14,630</span></div>
       <div class="row"><span class="rank">04</span><span class="slug">/is-dammam-airport-open-live-status… <span class="tag war">war</span></span><span class="val">9,425</span></div>
@@ -965,12 +987,20 @@
     <div class="canvas-wrap"><canvas id="blogChannels"></canvas></div>
   </section>
 
-  <!-- CLOSE -->
+  <!-- ============ BIG DIVIDER: CLOSE ============ -->
+  <section class="big-divider">
+    <div class="section-no">
+      <span class="n">05</span>
+      Part Five
+    </div>
+    <div class="title">
+      <div class="eyebrow">In closing</div>
+      <h2>Two lessons,<br><em>in one line.</em></h2>
+    </div>
+  </section>
+
   <section class="close grid">
-    <div class="section-no mono">§ 05</div>
-    <div class="label-bar">In closing</div>
-    <h3>Two lessons, in one line.</h3>
-    <p class="q">Velocity plus format. We shipped five to six times more content than before, <em>and</em> we ran one live blog in two languages. In fifty-one days, that combination delivered <strong>1,079,137 sessions</strong> — <strong>thirty-six percent of them through the live blog alone</strong>, seventy-eight percent direct and twenty percent organic search. That is what the ramp bought.</p>
+    <p class="q">Velocity plus format. We shipped five to six times more content than before, and we ran one live blog in two languages. In fifty-one days, that combination delivered <strong class="hero-num">1,079,137 sessions</strong> — thirty-six percent of them through the live blog alone, seventy-eight percent direct and twenty percent organic search. That is what the ramp bought.</p>
     <div class="colophon">
       Window: 28 Feb → 19 Apr 2026 &nbsp;·&nbsp; Sources: GA4 (sessions, channels, pages), GSC (queries only) &nbsp;·&nbsp; Rahhal property 362569913 &nbsp;·&nbsp; blog.wego.com property 358882943 &nbsp;·&nbsp; Channel-mix and top-pages reflect GA4's last 30 days applied to the 51-day window (API constraint).
     </div>
@@ -1065,8 +1095,8 @@ new Chart(document.getElementById('blogGA4'), {
     datasets: [{
       label: 'Sessions',
       data: blogGA4Sessions,
-      borderColor: VERMILION,
-      backgroundColor: 'rgba(216,67,26,0.08)',
+      borderColor: INK,
+      backgroundColor: 'rgba(17,17,17,0.06)',
       fill: true,
       tension: 0,
       pointRadius: 0,
@@ -1090,7 +1120,7 @@ new Chart(document.getElementById('rahhalChannels'), {
     labels: ['Direct', 'Organic Search', 'Referral', 'Organic Social', 'Other'],
     datasets: [{
       data: [71.6, 25.0, 2.7, 0.3, 0.4],
-      backgroundColor: [INK, VERMILION, '#8a847c', '#c9c2b4', '#c9c2b4'],
+      backgroundColor: [INK, '#5a5550', '#8a847c', '#c9c2b4', '#c9c2b4'],
       borderRadius: 0,
       barThickness: 28
     }]
@@ -1116,7 +1146,7 @@ new Chart(document.getElementById('blogChannels'), {
     labels: ['Direct', 'Organic Search', 'Organic Social', 'Unassigned', 'Other'],
     datasets: [{
       data: [79.1, 19.2, 0.7, 0.6, 0.4],
-      backgroundColor: [INK, VERMILION, '#8a847c', '#c9c2b4', '#c9c2b4'],
+      backgroundColor: [INK, '#5a5550', '#8a847c', '#c9c2b4', '#c9c2b4'],
       borderRadius: 0,
       barThickness: 28
     }]
